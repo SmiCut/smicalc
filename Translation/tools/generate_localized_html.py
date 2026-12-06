@@ -53,7 +53,6 @@ LOCALES = {
         "url_overrides": {
             "https://smicut.com/en/software/": "https://smicut.com/eu/smiprog-hariak-fresatzeko-softwarea/",
             "https://smicut.com/en/universal-threading-taps/": "https://smicut.com/es/machos-universales-una-herramienta-para-multiples-materiales/",
-            "https://smicut.com/en/helix-angle-calculator/": "https://smicut.com/es/calculadora-del-angulo-de-helice/",
             "https://smicut.com/en/knowledge/thread-turning/": "https://smicut.com/es/productos/herramientas-de-tornear-roscas/",
         },
         "suffix": "eu",
