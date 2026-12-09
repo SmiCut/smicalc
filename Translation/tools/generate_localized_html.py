@@ -1207,6 +1207,8 @@ def enforce_material_category_keys(content: str) -> str:
 def should_lower_material_descriptor(locale: str, descriptor: str) -> bool:
     if not descriptor or lower_first_character(descriptor) == descriptor:
         return False
+    if locale == "da" and descriptor.startswith("SG-jern"):
+        return False
     forced_prefixes = MATERIAL_DESCRIPTOR_FORCE_LOWER_PREFIXES.get(locale, ())
     if any(descriptor.lstrip().startswith(prefix) for prefix in forced_prefixes):
         return True
