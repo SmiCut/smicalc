@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import zipfile
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist/downloads'
@@ -14,7 +15,7 @@ BASE = 'https://github.com/SmiCut/smicalc/releases/latest/download/'
 def main():
     editions = json.loads((ROOT / 'docs/downloads.json').read_text())
     names = [e['download'] for e in editions]
-    sources = {str(p.relative_to(ROOT)) for p in (ROOT / 'Translation').glob('*/smicut cutting data app-*.html')}
+    sources = {unicodedata.normalize("NFC", str(p.relative_to(ROOT))) for p in (ROOT / 'Translation').glob('*/smicut cutting data app-*.html')}
     if (not names or len(set(names)) != len(names) or len(sources) != len(editions)
             or sources != {e['source'] for e in editions}):
         raise ValueError('Each localized app needs one uniquely named download')

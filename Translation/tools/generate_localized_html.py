@@ -1611,6 +1611,17 @@ def main() -> None:
         target_path = target_dir / target_template.format(suffix=config["suffix"])
         content = source_path.read_text(encoding="utf-8")
         if source_name == "smicut cutting data app-eng.html":
+            # The codec uses stable wire keys. Translate only the visible job dictionary.
+            jobs = re.search(r"// BEGIN LOCAL JOBS.*?// END LOCAL JOBS", content, re.S)
+            if not jobs:
+                raise ValueError("Missing local jobs block")
+            dictionaries = json.loads((ROOT / "Translation/job-labels.json").read_text(encoding="utf-8"))
+            lang = config["api_language"]
+            labels = dictionaries[lang if lang in dictionaries else lang.split("-")[0]]
+            job_block = re.sub(r"const jobText=.*?;", lambda _: "const jobText=" + json.dumps(
+                labels, ensure_ascii=False, separators=(",", ":")) + ";", jobs.group(), count=1)
+            job_block = job_block.replace('const jobLanguage="en";', f'const jobLanguage="{lang}";')
+            content = content[:jobs.start()] + "@@LOCAL_JOBS@@" + content[jobs.end():]
             pdf_block = re.search(r"<!-- SmiCalc Online PDF\b.*?<!-- End SmiCalc Online PDF -->", content, re.S)
             if not pdf_block:
                 raise ValueError("Missing PDF report in the English app")
@@ -1632,6 +1643,7 @@ def main() -> None:
             localized = apply_cjk_typography(localized, args.locale)
             if extra:
                 localized = localize_recommendation_heading(localized, extra["finalHeadings"])
+            localized = localized.replace("@@LOCAL_JOBS@@", job_block)
             localized = localized.replace("@@SMICALC_PDF_REPORT@@", report)
         target_path.write_text(localized, encoding="utf-8")
         outputs.append(
