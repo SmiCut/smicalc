@@ -53,6 +53,13 @@ There are 27 language and market editions:
 
 [Download all languages in one ZIP](https://github.com/SmiCut/smicalc/releases/latest/download/smicalc-apps.zip) · [Latest release and changes](https://github.com/SmiCut/smicalc/releases/latest)
 
+## Share a job with the iOS app
+
+Open **Jobs** at the right of the tabs. On small screens, tap the folder icon.
+Choose **Open job…** or drop a `.smicalc` file onto SmiCalc. Choose **Save job as…**
+to download a new copy for another device. File handling stays on your device.
+Select individual operations in a multi-step job and keep each operation’s settings when switching tools.
+
 ## Open your download in three steps
 
 1. Choose **Download** next to your language above.
